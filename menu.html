@@ -1,828 +1,464 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Luxury Price Menu | Annie's Nails & Spa Odessa TX</title>
-  <meta name="description" content="Luxury price menu for Annie's Nails & Spa in Odessa, Texas. Manicure, pedicure, acrylic, dip powder, waxing, and more.">
-  <meta name="application-name" content="Annie's Nails & Spa" />
-  <meta property="og:site_name" content="Annie's Nails & Spa" />
-  <link rel="canonical" href="https://annienailsodessa.com/menu.html" />
-  <meta name="theme-color" content="#241a17" />
-
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <style>
-    :root{
-      --bg:#fdf7f3;
-      --bg-soft:#f7ede8;
-      --card:rgba(255,255,255,.96);
-      --text:#241a17;
-      --muted:#806f68;
-      --line:#ead9d1;
-      --gold:#c79a6a;
-      --gold-dark:#a97847;
-      --rose:#f4e5dd;
-      --dark:#2c201c;
-      --shadow:0 14px 35px rgba(39,25,20,.08);
-      --shadow-lg:0 24px 55px rgba(39,25,20,.14);
-      --radius:26px;
-      --radius-sm:18px;
-      --max:960px;
-    }
-
-    *{
-      box-sizing:border-box;
-      -webkit-tap-highlight-color:transparent;
-    }
-
-    html{
-      scroll-behavior:smooth;
-    }
-
-    body{
-      margin:0;
-      font-family:Arial, Helvetica, sans-serif;
-      color:var(--text);
-      background:
-        radial-gradient(circle at top, #fffdfb 0%, #fdf7f3 32%, #f8eee9 100%);
-    }
-
-    a{
-      text-decoration:none;
-      color:inherit;
-    }
-
-    img{
-      display:block;
-      max-width:100%;
-    }
-
-    .container{
-      max-width:var(--max);
-      margin:auto;
-      padding:18px 16px 115px;
-    }
-
-    .card{
-      background:var(--card);
-      border:1px solid rgba(234,217,209,.95);
-      border-radius:var(--radius);
-      padding:22px;
-      margin-bottom:18px;
-      box-shadow:var(--shadow);
-      backdrop-filter:blur(8px);
-    }
-
-    .hero{
-      overflow:hidden;
-      position:relative;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,248,244,.97));
-    }
-
-    .hero::before{
-      content:"";
-      position:absolute;
-      top:-120px;
-      right:-80px;
-      width:260px;
-      height:260px;
-      border-radius:50%;
-      background:radial-gradient(circle, rgba(199,154,106,.16) 0%, rgba(199,154,106,0) 72%);
-      pointer-events:none;
-    }
-
-    .hero-top{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:14px;
-      margin-bottom:16px;
-      position:relative;
-      z-index:2;
-    }
-
-    .hero-left{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      min-width:0;
-    }
-
-    .back-btn{
-      width:46px;
-      height:46px;
-      border-radius:15px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:linear-gradient(180deg, #fffefe, #f8efea);
-      border:1px solid #e8d5cb;
-      color:#4d3730;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
-      font-size:18px;
-      flex-shrink:0;
-    }
-
-    .hero-kicker{
-      display:inline-block;
-      font-size:12px;
-      font-weight:800;
-      letter-spacing:.13em;
-      text-transform:uppercase;
-      color:#9a755c;
-      margin-bottom:5px;
-    }
-
-    h1{
-      margin:0;
-      font-size:33px;
-      line-height:1.08;
-      letter-spacing:.01em;
-    }
-
-    .top-book{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      min-height:48px;
-      padding:12px 18px;
-      border-radius:16px;
-      background:linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color:#fff;
-      font-size:14px;
-      font-weight:800;
-      box-shadow:0 14px 28px rgba(169,120,71,.28);
-      white-space:nowrap;
-    }
-
-    .subtitle{
-      color:var(--muted);
-      font-size:14px;
-      line-height:1.65;
-      margin-top:6px;
-      position:relative;
-      z-index:2;
-    }
-
-    .hero-grid{
-      display:grid;
-      grid-template-columns:1.15fr .85fr;
-      gap:16px;
-      margin-top:18px;
-      position:relative;
-      z-index:2;
-    }
-
-    .hero-panel{
-      border-radius:24px;
-      padding:20px;
-      background:
-        linear-gradient(135deg, rgba(199,154,106,.18), rgba(169,120,71,.08)),
-        linear-gradient(180deg, #fffdfa, #fbf1eb);
-      border:1px solid #ecd9cf;
-      box-shadow:var(--shadow-lg);
-    }
-
-    .hero-panel strong{
-      display:block;
-      font-size:24px;
-      line-height:1.15;
-      margin-bottom:10px;
-      color:#2b201d;
-    }
-
-    .hero-panel p{
-      margin:0;
-      font-size:14px;
-      line-height:1.6;
-      color:var(--muted);
-      max-width:520px;
-    }
-
-    .hero-tags{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      margin-top:16px;
-    }
-
-    .hero-tag{
-      padding:9px 14px;
-      border-radius:999px;
-      font-size:12px;
-      font-weight:800;
-      letter-spacing:.04em;
-      text-transform:uppercase;
-      color:#755547;
-      background:linear-gradient(180deg, #fffdfc, #f9eee8);
-      border:1px solid #ecd9cf;
-      box-shadow:0 8px 18px rgba(0,0,0,.05);
-    }
-
-    .hero-side{
-      border-radius:24px;
-      padding:20px;
-      background:linear-gradient(180deg, #fffefc, #faf1eb);
-      border:1px solid #eddcd3;
-      box-shadow:0 12px 26px rgba(0,0,0,.06);
-    }
-
-    .hero-side-title{
-      font-size:15px;
-      font-weight:800;
-      color:#624739;
-      margin-bottom:12px;
-      letter-spacing:.02em;
-    }
-
-    .quick-list{
-      display:grid;
-      gap:10px;
-    }
-
-    .quick-item{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:10px;
-      padding:12px 0;
-      border-bottom:1px solid #eee3dd;
-      font-size:14px;
-    }
-
-    .quick-item:last-child{
-      border-bottom:none;
-    }
-
-    .quick-item strong{
-      font-size:14px;
-      color:#302420;
-    }
-
-    .quick-price{
-      font-weight:800;
-      color:#9a6a4d;
-      white-space:nowrap;
-    }
-
-    .jump-grid{
-      display:grid;
-      grid-template-columns:repeat(4, 1fr);
-      gap:10px;
-      margin-top:18px;
-    }
-
-    .jump-btn{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      min-height:50px;
-      padding:12px 14px;
-      border-radius:16px;
-      background:linear-gradient(180deg, #fffefe, #f8efea);
-      color:#4d3730;
-      border:1px solid #e8d5cb;
-      font-size:13px;
-      font-weight:800;
-      text-align:center;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
-    }
-
-    .section-header{
-      display:flex;
-      justify-content:space-between;
-      align-items:end;
-      gap:14px;
-      margin-bottom:14px;
-    }
-
-    .section-title{
-      margin:0;
-      font-size:26px;
-      letter-spacing:.01em;
-    }
-
-    .section-note{
-      margin:0;
-      font-size:14px;
-      color:var(--muted);
-      line-height:1.55;
-      max-width:600px;
-    }
-
-    .menu-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:16px;
-    }
-
-    .menu-group{
-      border-radius:24px;
-      overflow:hidden;
-      border:1px solid #efe0d8;
-      background:linear-gradient(180deg, #fffdfa, #fbf3ee);
-      box-shadow:0 10px 24px rgba(0,0,0,.05);
-    }
-
-    .group-head{
-      padding:15px 18px;
-      background:linear-gradient(135deg, rgba(199,154,106,.18), rgba(169,120,71,.08));
-      border-bottom:1px solid #ecd9cf;
-      font-size:16px;
-      font-weight:800;
-      color:#624739;
-      letter-spacing:.02em;
-    }
-
-    .service{
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-start;
-      gap:14px;
-      padding:15px 18px;
-      border-bottom:1px solid #eee3dd;
-    }
-
-    .service:last-child{
-      border-bottom:none;
-    }
-
-    .service-left strong{
-      display:block;
-      font-size:15px;
-      color:#302420;
-      margin-bottom:4px;
-    }
-
-    .service-left span{
-      display:block;
-      font-size:13px;
-      line-height:1.45;
-      color:var(--muted);
-    }
-
-    .price{
-      white-space:nowrap;
-      font-size:15px;
-      font-weight:800;
-      color:#9a6a4d;
-      padding-left:8px;
-    }
-
-    .sub-list{
-      padding:0 18px 16px 30px;
-      margin:0;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.6;
-    }
-
-    .sub-list li{
-      margin:2px 0;
-    }
-
-    .single-col{
-      max-width:720px;
-    }
-
-    .note-box{
-      border-radius:22px;
-      padding:18px;
-      background:linear-gradient(180deg, #fffdfb, #f8efea);
-      border:1px solid #ead9d1;
-      color:var(--muted);
-      font-size:14px;
-      line-height:1.7;
-    }
-
-    .footer{
-      text-align:center;
-      font-size:13px;
-      color:#8b7a72;
-      line-height:1.7;
-      margin-top:18px;
-      padding-bottom:4px;
-    }
-
-    .sticky-book{
-      position:fixed;
-      left:12px;
-      right:12px;
-      bottom:12px;
-      z-index:50;
-    }
-
-    .sticky-book a{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      min-height:60px;
-      border-radius:20px;
-      color:#fff;
-      background:linear-gradient(135deg, var(--gold), var(--gold-dark));
-      box-shadow:0 18px 34px rgba(169,120,71,.32);
-      letter-spacing:.06em;
-      font-weight:900;
-      text-transform:uppercase;
-    }
-
-    @media (max-width:860px){
-      .hero-grid,
-      .menu-grid{
-        grid-template-columns:1fr;
-      }
-
-      .jump-grid{
-        grid-template-columns:1fr 1fr;
-      }
-    }
-
-    @media (max-width:520px){
-      .container{
-        padding:14px 14px 110px;
-      }
-
-      .card{
-        padding:18px;
-      }
-
-      .hero-top{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-
-      h1{
-        font-size:28px;
-      }
-
-      .hero-panel strong{
-        font-size:22px;
-      }
-
-      .section-title{
-        font-size:22px;
-      }
-
-      .jump-grid{
-        grid-template-columns:1fr 1fr;
-      }
-
-      .service{
-        gap:10px;
-      }
-
-      .service-left strong{
-        font-size:14px;
-      }
-
-      .service-left span{
-        font-size:12px;
-      }
-
-      .price{
-        font-size:14px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Price Menu | Annie's Nails &amp; Spa Odessa TX</title>
+  <meta name="description" content="Explore transparent starting prices at Annie's Nails &amp; Spa in Odessa, TX. Gel manicure, dip powder, acrylic full sets, spa pedicures, and facial waxing.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://annienailsodessa.com/menu.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+  <meta property="og:site_name" content="Annie's Nails &amp; Spa">
+  <meta property="og:title" content="Luxury Price Menu | Annie's Nails &amp; Spa Odessa TX">
+  <meta property="og:description" content="View starting prices for manicures, dip powder, acrylics, spa pedicures, and waxing in Odessa, Texas.">
+  <meta property="og:image" content="https://annienailsodessa.com/cover.jpg">
+  <meta property="og:url" content="https://annienailsodessa.com/menu.html">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/annie-site.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J19H0F3GLH"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J19H0F3GLH');</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="container">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand-lockup" href="/" aria-label="Annie's Nails &amp; Spa Home"><picture><source srcset="/images/logos/annies-logo-luxury.webp" type="image/webp"><img class="brand-logo-img" src="/images/logos/annies-logo-luxury.png" alt="Annie's Nails &amp; Spa" width="756" height="238" decoding="async"></picture></a>
 
-    <div class="card hero">
-      <div class="hero-top">
-        <div class="hero-left">
-          <a class="back-btn" href="index.html" aria-label="Back to homepage">
-            <i class="fa-solid fa-arrow-left"></i>
-          </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/menu.html" aria-current="page">Price Menu</a>
+        <a href="/photo.html">Gallery</a>
+        <a href="/review.html">Reviews</a>
+        <a href="/blog.html">Nail Guides</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
 
-          <div>
-            <span class="hero-kicker">Annie's Nails & Spa</span>
-            <h1>Luxury Price Menu</h1>
-          </div>
-        </div>
-
-        <a class="top-book"
-          href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ="
-          target="_blank" rel="noopener noreferrer">
-          Book Appointment
-        </a>
-      </div>
-
-      <div class="subtitle">
-        2613 N Grandview Ave<br>
-        Odessa, TX 79761
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-panel">
-          <strong>Simple pricing. Beautiful results.</strong>
-          <p>
-            Explore our salon services below. Final pricing may vary depending on nail length,
-            shape, design, repair work, and specialty add-ons.
-          </p>
-
-          <div class="hero-tags">
-            <div class="hero-tag">Award-Winning</div>
-            <div class="hero-tag">Friendly Team</div>
-            <div class="hero-tag">Odessa TX</div>
-          </div>
-        </div>
-
-        <div class="hero-side">
-          <div class="hero-side-title">Most Popular Services</div>
-
-          <div class="quick-list">
-            <div class="quick-item">
-              <strong>Gel Manicure</strong>
-              <span class="quick-price">$35</span>
-            </div>
-            <div class="quick-item">
-              <strong>Basic Pedicure</strong>
-              <span class="quick-price">$30</span>
-            </div>
-            <div class="quick-item">
-              <strong>Dip Color</strong>
-              <span class="quick-price">$40+</span>
-            </div>
-            <div class="quick-item">
-              <strong>Luxury Pedicure</strong>
-              <span class="quick-price">$50</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="jump-grid">
-        <a class="jump-btn" href="#nail-spa">Nail Services</a>
-        <a class="jump-btn" href="#pedicure">Pedicure</a>
-        <a class="jump-btn" href="#waxing">Waxing</a>
-        <a class="jump-btn" href="index.html">Back Home</a>
+      <div class="header-actions">
+        <a class="btn btn-sm header-desktop-cta" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book Appointment</a>
+        <button class="menu-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+  </header>
 
-    <div class="card" id="nail-spa">
-      <div class="section-header">
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="/">Home</a>
+    <a href="/menu.html" aria-current="page">Price Menu</a>
+    <a href="/photo.html">Photo Gallery</a>
+    <a href="/review.html">Client Reviews</a>
+    <a href="/blog.html">Nail Care Guides</a>
+    <a href="/text-offers.html">VIP Text Offers</a>
+    <a href="/contact.html">Contact &amp; Hours</a>
+    <div class="drawer-cta">
+      <a class="btn btn-outline" href="tel:+14322999999">Call Salon</a>
+      <a class="btn" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book Now</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
         <div>
-          <h2 class="section-title">Nail Spa Services</h2>
-          <p class="section-note">Classic manicure, dip powder, acrylic services, and enhancement options.</p>
+          <span class="eyebrow">Annie's Nails &amp; Spa · 2613 N Grandview Ave</span>
+          <h1>Service &amp; Price Menu</h1>
+          <p>Simple, transparent starting prices for manicures, dip powder, acrylic sets, spa pedicures, and facial waxing. Final pricing may vary with nail length, shape, custom design, repair work, or specialty add-ons.</p>
+        </div>
+        <div class="page-hero-actions">
+          <a class="btn" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book Appointment</a>
+          <a class="btn btn-outline" href="/photo.html">See Real Photos</a>
         </div>
       </div>
+    </section>
 
-      <div class="menu-grid">
-        <div class="menu-group">
-          <div class="group-head">Natural Nails & Gel</div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Gel Color Manicure</strong>
-            </div>
-            <div class="price">$35</div>
-          </div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Gel French Manicure</strong>
-            </div>
-            <div class="price">$40</div>
-          </div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Gel Color / French Only</strong>
-            </div>
-            <div class="price">$20 / $25</div>
-          </div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Gel Remove w/ Service</strong>
-            </div>
-            <div class="price">$10</div>
-          </div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Dip Color</strong>
-            </div>
-            <div class="price">$40+</div>
-          </div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Dip French</strong>
-            </div>
-            <div class="price">$45+</div>
-          </div>
-        </div>
-
-        <div class="menu-group">
-          <div class="group-head">Full Set & Acrylic</div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Full Set Shellac</strong>
-            </div>
-            <div class="price">$50+</div>
-          </div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Pink & White</strong>
-            </div>
-            <div class="price">$60+</div>
-          </div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Full Set Toes</strong>
-            </div>
-            <div class="price">$55</div>
-          </div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Acrylic Remove Only</strong>
-            </div>
-            <div class="price">$10</div>
-          </div>
-        </div>
+    <!-- Sticky Category Jump Bar -->
+    <div class="sticky-tabs" role="navigation" aria-label="Service categories">
+      <div class="container tab-row">
+        <a class="tab-pill is-active" href="#nail-spa">Nail Spa &amp; Gel</a>
+        <a class="tab-pill" href="#acrylic">Full Set &amp; Acrylic</a>
+        <a class="tab-pill" href="#pedicure">Spa Pedicures</a>
+        <a class="tab-pill" href="#waxing">Facial Waxing</a>
       </div>
     </div>
 
-    <div class="card" id="pedicure">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Pedicure</h2>
-          <p class="section-note">
-            Relax in our massage chairs and enjoy pampering care. Service includes nail shaping,
-            cuticle trimming, lotion massage, and regular polish of your choice.
-          </p>
+    <section class="section">
+      <div class="container">
+        <!-- Nail Spa & Acrylic -->
+        <div class="menu-category" id="nail-spa">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Hands &amp; Enhancements</span>
+              <h2>Nail Spa Services</h2>
+            </div>
+            <p>Natural nail manicures, durable dip powder finishes, and sculpted acrylic enhancements tailored to your preferred length and silhouette.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="menu-group-card">
+              <div class="menu-group-head">
+                <h3>Natural Nails &amp; Gel</h3>
+                <span class="badge-tag">Manicure &amp; Dip</span>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name">
+                    <strong>Gel Color Manicure</strong>
+                    <span class="badge-tag">Most Popular</span>
+                  </div>
+                  <span class="menu-item-price">$35</span>
+                </div>
+                <p class="menu-item-desc">Nail shaping, cuticle care, and high-gloss gel color cured for lasting shine.</p>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Gel French Manicure</strong></div>
+                  <span class="menu-item-price">$40</span>
+                </div>
+                <p class="menu-item-desc">Clean, timeless French tips finished with long-wearing gel polish.</p>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Gel Color / French Only</strong></div>
+                  <span class="menu-item-price">$20 / $25</span>
+                </div>
+                <p class="menu-item-desc">Polish refresh without full manicure prep.</p>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Gel Remove w/ Service</strong></div>
+                  <span class="menu-item-price">$10</span>
+                </div>
+                <p class="menu-item-desc">Gentle soak-off removal paired with your next nail service.</p>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name">
+                    <strong>Dip Color</strong>
+                    <span class="badge-tag">Client Favorite</span>
+                  </div>
+                  <span class="menu-item-price">$40+</span>
+                </div>
+                <p class="menu-item-desc">Strong, lightweight dipping powder for durable color over natural nails.</p>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Dip French</strong></div>
+                  <span class="menu-item-price">$45+</span>
+                </div>
+                <p class="menu-item-desc">Classic pink-and-white style crafted with dipping powder.</p>
+              </div>
+            </div>
+
+            <div class="menu-group-card" id="acrylic">
+              <div class="menu-group-head">
+                <h3>Full Set &amp; Acrylic</h3>
+                <span class="badge-tag">Extensions</span>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name">
+                    <strong>Full Set Shellac</strong>
+                    <span class="badge-tag">Popular</span>
+                  </div>
+                  <span class="menu-item-price">$50+</span>
+                </div>
+                <p class="menu-item-desc">Sculpted acrylic full set finished with glossy Shellac gel color. Starting price varies by length and shape.</p>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Pink &amp; White</strong></div>
+                  <span class="menu-item-price">$60+</span>
+                </div>
+                <p class="menu-item-desc">Refined sculpted pink &amp; white enhancement with a crisp, permanent French look.</p>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Full Set Toes</strong></div>
+                  <span class="menu-item-price">$55</span>
+                </div>
+                <p class="menu-item-desc">Acrylic enhancement for uniform, polished toenails.</p>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Acrylic Remove Only</strong></div>
+                  <span class="menu-item-price">$10</span>
+                </div>
+                <p class="menu-item-desc">Safe salon removal to protect your natural nail beds.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pedicure -->
+        <div class="menu-category" id="pedicure">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Relaxation &amp; Foot Care</span>
+              <h2>Spa Pedicure Collection</h2>
+            </div>
+            <p>Unwind in our massage chairs. Every pedicure includes nail shaping, cuticle care, soothing lotion massage, and regular polish of your choice.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="menu-group-card">
+              <div class="menu-group-head">
+                <h3>Classic &amp; Deluxe</h3>
+                <span class="badge-tag">$30 – $50</span>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Basic Pedicure</strong></div>
+                  <span class="menu-item-price">$30</span>
+                </div>
+                <p class="menu-item-desc">Essential foot soak, nail shaping, cuticle grooming, lotion massage, and regular polish.</p>
+                <div class="scent-chips">
+                  <span class="scent-chip">French Polish Add-On: $5</span>
+                  <span class="scent-chip">Shellac Gel Add-On: $20</span>
+                  <span class="scent-chip">French Shellac Add-On: $25</span>
+                </div>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Deluxe Pedicure</strong></div>
+                  <span class="menu-item-price">$40</span>
+                </div>
+                <p class="menu-item-desc">Upgraded aromatic spa care with your choice of 3 relaxing scent blends.</p>
+                <div class="scent-chips">
+                  <span class="scent-chip">Lavender</span>
+                  <span class="scent-chip">Chocolate</span>
+                  <span class="scent-chip">Sweet Treat</span>
+                </div>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name">
+                    <strong>Luxury Pedicure</strong>
+                    <span class="badge-tag">Most Popular</span>
+                  </div>
+                  <span class="menu-item-price">$50</span>
+                </div>
+                <p class="menu-item-desc">Extra pampering with rich botanical treatments — choice of 4 curated scents.</p>
+                <div class="scent-chips">
+                  <span class="scent-chip">Milk &amp; Honey</span>
+                  <span class="scent-chip">Lemon Drop</span>
+                  <span class="scent-chip">Margarita</span>
+                  <span class="scent-chip">Cappuccino Espresso</span>
+                </div>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Jelly Feet Spa</strong></div>
+                  <span class="menu-item-price">$50</span>
+                </div>
+                <p class="menu-item-desc">Warm, soothing jelly foot bath experience designed to soften skin and melt away tension.</p>
+              </div>
+            </div>
+
+            <div class="menu-group-card">
+              <div class="menu-group-head">
+                <h3>Premium &amp; Signature</h3>
+                <span class="badge-tag">$60 – $100</span>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Super Luxury Pedicure</strong></div>
+                  <span class="menu-item-price">$60</span>
+                </div>
+                <p class="menu-item-desc">Deeply refreshing spa pedicure — choice of 2 botanical infusions.</p>
+                <div class="scent-chips">
+                  <span class="scent-chip">Green Tea</span>
+                  <span class="scent-chip">Cucumber</span>
+                </div>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name">
+                    <strong>Heavenly Spa Pedicure</strong>
+                    <span class="badge-tag">Indulgent</span>
+                  </div>
+                  <span class="menu-item-price">$70</span>
+                </div>
+                <p class="menu-item-desc">Extended restorative foot spa ritual — choice of 3 aromatic blends.</p>
+                <div class="scent-chips">
+                  <span class="scent-chip">Tropical Citrus</span>
+                  <span class="scent-chip">Strawberry</span>
+                  <span class="scent-chip">Aloe Vera</span>
+                </div>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Ultimate Deluxe Pedicure</strong></div>
+                  <span class="menu-item-price">$80</span>
+                </div>
+                <p class="menu-item-desc">Premium spa indulgence with rich hydration — choice of 3 specialty editions.</p>
+                <div class="scent-chips">
+                  <span class="scent-chip">Champagne Spa</span>
+                  <span class="scent-chip">Hawaiian</span>
+                  <span class="scent-chip">Holiday Season</span>
+                </div>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name">
+                    <strong>Super Signature Annie's Nails Pedicure</strong>
+                    <span class="badge-tag">Signature</span>
+                  </div>
+                  <span class="menu-item-price">$100</span>
+                </div>
+                <p class="menu-item-desc">Our most complete, head-to-toe relaxing signature pedicure experience.</p>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Little Prince &amp; Princess Manicure &amp; Pedicure</strong></div>
+                  <span class="menu-item-price">$30</span>
+                </div>
+                <p class="menu-item-desc">Gentle manicure and pedicure combo tailored for our younger guests.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Waxing & Good to Know -->
+        <div class="menu-category" id="waxing">
+          <div class="grid-2">
+            <div class="menu-group-card">
+              <div class="menu-group-head">
+                <h3>Facial Waxing</h3>
+                <span class="badge-tag">Quick &amp; Gentle</span>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Lips</strong></div>
+                  <span class="menu-item-price">$5</span>
+                </div>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Eyebrow</strong></div>
+                  <span class="menu-item-price">$10</span>
+                </div>
+              </div>
+
+              <div class="menu-item">
+                <div class="menu-item-row">
+                  <div class="menu-item-name"><strong>Face</strong></div>
+                  <span class="menu-item-price">$35</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px">
+              <div>
+                <span class="eyebrow">Good to Know</span>
+                <h3 style="margin:10px 0 10px;font-size:28px">Pricing &amp; Custom Quotes</h3>
+                <p style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.7">
+                  Prices shown are starting prices. Final pricing may vary based on nail length, shape, custom designs, special requests, repair work, or product removal. Please ask our team for the most accurate quote during your visit or when booking.
+                </p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <a class="btn btn-sm" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book Online Now</a>
+                <a class="btn btn-sm btn-outline" href="tel:+14322999999">Call (432) 299-9999</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand-lockup" href="/" aria-label="Annie's Nails &amp; Spa Home"><picture><source srcset="/images/logos/annies-logo-luxury.webp" type="image/webp"><img class="brand-logo-img" src="/images/logos/annies-logo-luxury.png" alt="Annie's Nails &amp; Spa" width="756" height="238" decoding="async"></picture></a>
+          <p>2613 N Grandview Ave, Odessa, TX 79761.<br>Manicures, spa pedicures, dip powder, acrylic enhancements, and waxing.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <a href="/menu.html">Price Menu</a>
+            <a href="/photo.html">Photo Gallery</a>
+            <a href="/review.html">Client Reviews</a>
+            <a href="/blog.html">Nail Care Guides</a>
+            <a href="/text-offers.html">VIP Text Offers</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Salon Hours</h3>
+          <div class="footer-links" style="color:var(--muted);font-size:13.5px">
+            <span>Tue – Sat: 9:00 AM – 7:00 PM</span>
+            <span>Sunday: 11:00 AM – 5:00 PM</span>
+            <span>Monday: Closed</span>
+            <a href="tel:+14322999999" style="color:var(--gold-champagne);margin-top:4px">(432) 299-9999</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <div class="footer-links">
+            <a href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book Online</a>
+            <a href="https://www.facebook.com/nailodessa" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/anniesnailsodessa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@anniesnailsodessa" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.yelp.com/biz/annies-nails-and-spa-odessa" target="_blank" rel="noopener noreferrer">Yelp</a>
+          </div>
         </div>
       </div>
 
-      <div class="menu-grid">
-        <div class="menu-group">
-          <div class="group-head">Classic & Deluxe</div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Basic Pedicure</strong>
-            </div>
-            <div class="price">$30</div>
-          </div>
-          <ul class="sub-list">
-            <li>French Polish Add-On: $5</li>
-            <li>Shellac Gel Add-On: $20</li>
-            <li>French Shellac Add-On: $25</li>
-          </ul>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Deluxe Pedicure (3 Kind)</strong>
-            </div>
-            <div class="price">$40</div>
-          </div>
-          <ul class="sub-list">
-            <li>Lavender</li>
-            <li>Chocolate</li>
-            <li>Sweet Treat</li>
-          </ul>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Luxury Pedicure (4 Kind)</strong>
-            </div>
-            <div class="price">$50</div>
-          </div>
-          <ul class="sub-list">
-            <li>Milk & Honey</li>
-            <li>Lemon Drop</li>
-            <li>Margarita</li>
-            <li>Cappuccino Espresso</li>
-          </ul>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Jelly Feet Spa</strong>
-            </div>
-            <div class="price">$50</div>
-          </div>
-        </div>
-
-        <div class="menu-group">
-          <div class="group-head">Premium Pedicure</div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Supper Luxury Pedicure (2 Kind)</strong>
-            </div>
-            <div class="price">$60</div>
-          </div>
-          <ul class="sub-list">
-            <li>Green Tea</li>
-            <li>Cucumber</li>
-          </ul>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Heavenly Spa Pedicure (3 Kind)</strong>
-            </div>
-            <div class="price">$70</div>
-          </div>
-          <ul class="sub-list">
-            <li>Tropical Citrus</li>
-            <li>Strawberry</li>
-            <li>Aloe vera</li>
-          </ul>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Ultimate Deluxe Pedicure (3 Kind)</strong>
-            </div>
-            <div class="price">$80</div>
-          </div>
-          <ul class="sub-list">
-            <li>Champagne Spa</li>
-            <li>Hawaiian</li>
-            <li>Holiday Season</li>
-          </ul>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Super Signature Annie's Nails Pedicure</strong>
-            </div>
-            <div class="price">$100</div>
-          </div>
-
-          <div class="service">
-            <div class="service-left">
-              <strong>Little Prince & Princess Manicure & Pedicure</strong>
-            </div>
-            <div class="price">$30</div>
-          </div>
+      <div class="footer-bottom">
+        <span>© 2026 Annie's Nails &amp; Spa · Odessa, TX 79761</span>
+        <div class="footer-bottom-links">
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms &amp; Conditions</a>
+          <a href="/contact.html">Contact</a>
         </div>
       </div>
     </div>
+  </footer>
 
-    <div class="card single-col" id="waxing">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Waxing</h2>
-          <p class="section-note">Quick facial waxing services for a clean, polished finish.</p>
-        </div>
-      </div>
-
-      <div class="menu-group">
-        <div class="group-head">Waxing Services</div>
-
-        <div class="service">
-          <div class="service-left">
-            <strong>Lips</strong>
-          </div>
-          <div class="price">$5</div>
-        </div>
-
-        <div class="service">
-          <div class="service-left">
-            <strong>Eyebrow</strong>
-          </div>
-          <div class="price">$10</div>
-        </div>
-
-        <div class="service">
-          <div class="service-left">
-            <strong>Face</strong>
-          </div>
-          <div class="price">$35</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="section-title">Good to Know</h2>
-      <div class="note-box">
-        Prices shown are starting prices. Final pricing may vary based on nail length, shape, custom designs,
-        special requests, repair work, or product removal. Please ask our team for the most accurate quote during
-        your visit or when booking.
-      </div>
-    </div>
-
-    <div class="footer">
-      Annie's Nails &amp; Spa • Odessa, Texas<br>
-      Beautiful nails. Friendly service.
-    </div>
-  </div>
-
-  <div class="sticky-book">
-    <a href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ="
-       target="_blank" rel="noopener noreferrer">
-      Book Now
+  <div class="mobile-bar" role="region" aria-label="Quick salon actions">
+    <a class="mobile-bar-icon" href="tel:+14322999999" aria-label="Call Annie's Nails &amp; Spa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Call</span>
+    </a>
+    <a class="mobile-bar-icon" href="https://www.google.com/maps/dir/?api=1&destination=2613+N+Grandview+Ave+Odessa+TX" target="_blank" rel="noopener noreferrer" aria-label="Get directions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Map</span>
+    </a>
+    <a class="mobile-bar-book" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">
+      Book Appointment
     </a>
   </div>
 
+  <script src="/assets/annie-site.js" defer></script>
 </body>
 </html>

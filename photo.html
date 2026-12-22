@@ -1,559 +1,294 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Annie's Nails & Spa | Photo Gallery</title>
-  <meta name="description" content="Explore nail designs and salon photos from Annie's Nails & Spa in Odessa, Texas." />
-  <meta name="application-name" content="Annie's Nails & Spa" />
-  <meta property="og:site_name" content="Annie's Nails & Spa" />
-  <link rel="canonical" href="https://annienailsodessa.com/photo.html" />
-  <meta name="theme-color" content="#241a17" />
-
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <style>
-    :root{
-      --bg:#fdf7f3;
-      --card:rgba(255,255,255,.96);
-      --text:#241a17;
-      --muted:#806f68;
-      --line:#ead9d1;
-      --gold:#c79a6a;
-      --gold-dark:#a97847;
-      --rose:#f4e5dd;
-      --soft:#fbf1eb;
-      --dark:#2c201c;
-      --shadow:0 14px 35px rgba(39,25,20,.08);
-      --shadow-lg:0 24px 55px rgba(39,25,20,.14);
-      --radius:26px;
-      --max:760px;
-    }
-
-    *{
-      box-sizing:border-box;
-      -webkit-tap-highlight-color:transparent;
-    }
-
-    html{
-      scroll-behavior:smooth;
-    }
-
-    body{
-      margin:0;
-      font-family:Arial, Helvetica, sans-serif;
-      color:var(--text);
-      background:
-        radial-gradient(circle at top, #fffdfb 0%, #fdf7f3 34%, #f8eee9 100%);
-    }
-
-    a{
-      color:inherit;
-      text-decoration:none;
-    }
-
-    .container{
-      max-width:var(--max);
-      margin:auto;
-      padding:18px 16px 110px;
-    }
-
-    .card{
-      background:var(--card);
-      border:1px solid rgba(234,217,209,.95);
-      border-radius:var(--radius);
-      padding:22px;
-      margin-bottom:18px;
-      box-shadow:var(--shadow);
-      backdrop-filter:blur(8px);
-    }
-
-    .hero{
-      overflow:hidden;
-      position:relative;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,248,244,.97));
-    }
-
-    .hero::before{
-      content:"";
-      position:absolute;
-      top:-110px;
-      right:-80px;
-      width:250px;
-      height:250px;
-      border-radius:50%;
-      background:radial-gradient(circle, rgba(199,154,106,.16) 0%, rgba(199,154,106,0) 72%);
-      pointer-events:none;
-    }
-
-    .hero-top{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:14px;
-      margin-bottom:16px;
-      position:relative;
-      z-index:2;
-    }
-
-    .hero-left{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      min-width:0;
-    }
-
-    .back-btn{
-      width:46px;
-      height:46px;
-      border-radius:15px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:linear-gradient(180deg, #fffefe, #f8efea);
-      border:1px solid #e8d5cb;
-      color:#4d3730;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
-      font-size:18px;
-      flex-shrink:0;
-    }
-
-    .hero-kicker{
-      display:inline-block;
-      font-size:12px;
-      font-weight:800;
-      letter-spacing:.13em;
-      text-transform:uppercase;
-      color:#9a755c;
-      margin-bottom:5px;
-    }
-
-    h1{
-      margin:0;
-      font-size:33px;
-      line-height:1.08;
-      letter-spacing:.01em;
-    }
-
-    .top-book{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      min-height:48px;
-      padding:12px 18px;
-      border-radius:16px;
-      background:linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color:#fff;
-      font-size:14px;
-      font-weight:800;
-      box-shadow:0 14px 28px rgba(169,120,71,.28);
-      white-space:nowrap;
-    }
-
-    .subtitle{
-      color:var(--muted);
-      font-size:14px;
-      line-height:1.65;
-      margin-top:6px;
-      position:relative;
-      z-index:2;
-    }
-
-    .hero-panel{
-      margin-top:18px;
-      border-radius:24px;
-      padding:22px;
-      background:
-        linear-gradient(135deg, rgba(199,154,106,.18), rgba(169,120,71,.08)),
-        linear-gradient(180deg, #fffdfa, #fbf1eb);
-      border:1px solid #ecd9cf;
-      box-shadow:var(--shadow-lg);
-      position:relative;
-      z-index:2;
-      text-align:center;
-    }
-
-    .hero-panel strong{
-      display:block;
-      font-size:28px;
-      line-height:1.1;
-      margin-bottom:10px;
-      color:#2b201d;
-    }
-
-    .hero-panel p{
-      margin:0 auto;
-      font-size:14px;
-      line-height:1.6;
-      color:var(--muted);
-      max-width:560px;
-    }
-
-    .preview-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:14px;
-      margin-top:18px;
-    }
-
-    .preview{
-      min-height:190px;
-      border-radius:22px;
-      overflow:hidden;
-      position:relative;
-      box-shadow:0 14px 28px rgba(0,0,0,.10);
-      border:1px solid #ead9d1;
-      background-size:cover;
-      background-position:center;
-    }
-
-    .preview::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:linear-gradient(to top, rgba(22,16,14,.34), rgba(22,16,14,.06));
-    }
-
-    .preview.one{
-      background-image:
-        linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.18)),
-        url("https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1200&q=80");
-    }
-
-    .preview.two{
-      background-image:
-        linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.18)),
-        url("https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1200&q=80");
-    }
-
-    .preview-label{
-      position:absolute;
-      left:14px;
-      bottom:14px;
-      z-index:2;
-      background:rgba(255,255,255,.92);
-      color:var(--text);
-      padding:8px 12px;
-      border-radius:999px;
-      font-size:12px;
-      font-weight:800;
-      box-shadow:0 8px 18px rgba(0,0,0,.08);
-    }
-
-    .section-title{
-      margin:0 0 12px;
-      font-size:24px;
-      letter-spacing:.01em;
-    }
-
-    .section-note{
-      margin:0 0 16px;
-      font-size:14px;
-      color:var(--muted);
-      line-height:1.6;
-    }
-
-    .photo-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:14px;
-    }
-
-    .photo-btn{
-      border-radius:22px;
-      padding:22px 18px;
-      color:#fff;
-      min-height:150px;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      align-items:center;
-      text-align:center;
-      box-shadow:0 16px 30px rgba(0,0,0,.10);
-      transition:transform .22s ease, box-shadow .22s ease;
-    }
-
-    .photo-btn:hover{
-      transform:translateY(-3px);
-      box-shadow:0 20px 36px rgba(0,0,0,.14);
-    }
-
-    .photo-btn i{
-      font-size:30px;
-      margin-bottom:12px;
-    }
-
-    .photo-btn strong{
-      display:block;
-      font-size:18px;
-      margin-bottom:6px;
-    }
-
-    .photo-btn span{
-      display:block;
-      font-size:13px;
-      line-height:1.5;
-      opacity:.95;
-    }
-
-    .facebook{
-      background:linear-gradient(135deg, #1877F2, #0f5dc1);
-    }
-
-    .instagram{
-      background:linear-gradient(135deg, #f04b93, #c52d7b);
-    }
-
-    .tip-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr 1fr;
-      gap:14px;
-    }
-
-    .tip-card{
-      border-radius:22px;
-      padding:18px;
-      background:linear-gradient(180deg, #fffefc, #faf1eb);
-      border:1px solid #eddcd3;
-      box-shadow:0 10px 22px rgba(0,0,0,.05);
-      text-align:center;
-    }
-
-    .tip-card i{
-      font-size:20px;
-      color:#b17a54;
-      margin-bottom:10px;
-    }
-
-    .tip-card strong{
-      display:block;
-      font-size:14px;
-      margin-bottom:6px;
-      color:#2c211d;
-    }
-
-    .tip-card span{
-      display:block;
-      font-size:13px;
-      line-height:1.55;
-      color:var(--muted);
-    }
-
-    .small-links{
-      display:grid;
-      grid-template-columns:1fr 1fr 1fr;
-      gap:12px;
-      margin-top:8px;
-    }
-
-    .small-link{
-      min-height:56px;
-      border-radius:18px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      font-weight:800;
-      background:linear-gradient(180deg, #fffefe, #f8efea);
-      border:1px solid #e8d5cb;
-      color:#4d3730;
-      padding:12px 14px;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
-    }
-
-    .footer{
-      text-align:center;
-      font-size:13px;
-      color:#8b7a72;
-      line-height:1.7;
-      margin-top:18px;
-      padding-bottom:4px;
-    }
-
-    .sticky-book{
-      position:fixed;
-      left:12px;
-      right:12px;
-      bottom:12px;
-      z-index:50;
-    }
-
-    .sticky-book a{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      min-height:60px;
-      border-radius:20px;
-      color:#fff;
-      background:linear-gradient(135deg, var(--gold), var(--gold-dark));
-      box-shadow:0 18px 34px rgba(169,120,71,.32);
-      letter-spacing:.06em;
-      font-weight:900;
-      text-transform:uppercase;
-    }
-
-    @media (max-width:860px){
-      .photo-grid,
-      .tip-grid{
-        grid-template-columns:1fr;
-      }
-
-      .small-links{
-        grid-template-columns:1fr 1fr;
-      }
-    }
-
-    @media (max-width:520px){
-      .container{
-        padding:14px 14px 110px;
-      }
-
-      .card{
-        padding:18px;
-      }
-
-      .hero-top{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-
-      h1{
-        font-size:28px;
-      }
-
-      .hero-panel strong{
-        font-size:24px;
-      }
-
-      .section-title{
-        font-size:22px;
-      }
-
-      .preview-grid{
-        grid-template-columns:1fr;
-      }
-
-      .small-links{
-        grid-template-columns:1fr;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nail Art &amp; Photo Gallery | Annie's Nails &amp; Spa Odessa TX</title>
+  <meta name="description" content="Browse real nail sets, French manicures, floral nail art, cat-eye gel, and custom acrylic designs created at Annie's Nails &amp; Spa in Odessa, Texas.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://annienailsodessa.com/photo.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+  <meta property="og:site_name" content="Annie's Nails &amp; Spa">
+  <meta property="og:title" content="Nail Art &amp; Photo Gallery | Annie's Nails &amp; Spa Odessa TX">
+  <meta property="og:description" content="Explore real manicure, acrylic, and custom nail art looks from Annie's Nails &amp; Spa in Odessa, TX.">
+  <meta property="og:image" content="https://annienailsodessa.com/images/nail-salon-odessa-tx-5.jpg">
+  <meta property="og:url" content="https://annienailsodessa.com/photo.html">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/annie-site.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J19H0F3GLH"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J19H0F3GLH');</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="container">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand-lockup" href="/" aria-label="Annie's Nails &amp; Spa Home"><picture><source srcset="/images/logos/annies-logo-luxury.webp" type="image/webp"><img class="brand-logo-img" src="/images/logos/annies-logo-luxury.png" alt="Annie's Nails &amp; Spa" width="756" height="238" decoding="async"></picture></a>
 
-    <div class="card hero">
-      <div class="hero-top">
-        <div class="hero-left">
-          <a class="back-btn" href="index.html" aria-label="Back to homepage">
-            <i class="fa-solid fa-arrow-left"></i>
-          </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/menu.html">Price Menu</a>
+        <a href="/photo.html" aria-current="page">Gallery</a>
+        <a href="/review.html">Reviews</a>
+        <a href="/blog.html">Nail Guides</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
 
-          <div>
-            <span class="hero-kicker">Annie's Nails & Spa</span>
-            <h1>Photo Gallery</h1>
+      <div class="header-actions">
+        <a class="btn btn-sm header-desktop-cta" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book Appointment</a>
+        <button class="menu-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="/">Home</a>
+    <a href="/menu.html">Price Menu</a>
+    <a href="/photo.html" aria-current="page">Photo Gallery</a>
+    <a href="/review.html">Client Reviews</a>
+    <a href="/blog.html">Nail Care Guides</a>
+    <a href="/text-offers.html">VIP Text Offers</a>
+    <a href="/contact.html">Contact &amp; Hours</a>
+    <div class="drawer-cta">
+      <a class="btn btn-outline" href="tel:+14322999999">Call Salon</a>
+      <a class="btn" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book Now</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow">Real Salon Portfolio</span>
+          <h1>Nail Art &amp; Photo Gallery</h1>
+          <p>Every look below was crafted right here at Annie’s Nails &amp; Spa in Odessa. Tap any photo to inspect details up close and save inspiration for your next visit.</p>
+        </div>
+        <div class="page-hero-actions">
+          <a class="btn" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book Appointment</a>
+          <a class="btn btn-outline" href="/menu.html">View Prices</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="sticky-tabs" role="region" aria-label="Filter gallery by style">
+      <div class="container tab-row">
+        <button class="tab-pill is-active" type="button" data-gallery-filter="all" aria-pressed="true">All Looks (14)</button>
+        <button class="tab-pill" type="button" data-gallery-filter="french" aria-pressed="false">French &amp; Classic</button>
+        <button class="tab-pill" type="button" data-gallery-filter="floral" aria-pressed="false">Floral &amp; Soft</button>
+        <button class="tab-pill" type="button" data-gallery-filter="art" aria-pressed="false">Cat-Eye &amp; Custom Art</button>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="gallery-grid" id="gallery-grid">
+          <button class="gallery-item" type="button" data-category="floral" data-title="Ivory Almond Daisy" data-label="Floral &amp; Soft" data-desc="Creamy ivory almond nails paired with hand-painted blush daisy accents.">
+            <img src="/images/nail-salon-odessa-tx-5.jpg" alt="Ivory almond nails with blush daisy accents at Annie's Nails &amp; Spa" width="1200" height="1500">
+            <div class="gallery-caption"><div><span>Floral &amp; Soft</span><strong>Ivory Almond Daisy</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="french" data-title="Chic Polka-Dot French Bow" data-label="French &amp; Classic" data-desc="Crisp white square French tips accented with fine black bows and polka dots.">
+            <img src="/images/nail-salon-odessa-tx-3.jpg" alt="Square French tips with black polka-dot bow nail art" width="1200" height="1500">
+            <div class="gallery-caption"><div><span>French &amp; Classic</span><strong>Chic French Bow</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="art" data-title="Velvet Rose Cat-Eye &amp; Gold" data-label="Cat-Eye &amp; Custom Art" data-desc="Magnetic velvet mauve cat-eye almond set framed with raised gold chrome accents.">
+            <img src="/images/nail-salon-odessa-tx-9.jpg" alt="Velvet mauve cat-eye almond nails with gold chrome accent" width="1500" height="1500">
+            <div class="gallery-caption"><div><span>Cat-Eye &amp; Chrome</span><strong>Velvet Rose Gold</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="french art" data-title="Starlight Almond French" data-label="French &amp; Classic" data-desc="Sheer pink almond nails combining classic white and contrast French tips with delicate stars.">
+            <img src="/images/nail-salon-odessa-tx-1.jpg" alt="Sheer pink almond French manicure with black and pink star accents" width="1200" height="1500" loading="lazy">
+            <div class="gallery-caption"><div><span>Modern French</span><strong>Starlight Almond</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="art floral" data-title="3D Floral &amp; Tortoiseshell Coffin" data-label="Custom Acrylic" data-desc="Sculpted coffin acrylics featuring 3D sculpted flowers, pearl frames, white French, and tortoiseshell.">
+            <img src="/images/acrylic-nails-odessa-tx.jpg" alt="3D floral pearl and tortoiseshell coffin acrylic full set" width="2048" height="2048" loading="lazy">
+            <div class="gallery-caption"><div><span>Custom Acrylic</span><strong>Pearl &amp; 3D Floral</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="floral" data-title="Blush Blossom Short Gel" data-label="Floral &amp; Soft" data-desc="Wearable short oval glossy pink gel manicure dotted with tiny magenta blossoms.">
+            <img src="/images/nail-salon-odessa-tx-12.jpg" alt="Short glossy pink gel manicure with delicate floral accents" width="1440" height="1440" loading="lazy">
+            <div class="gallery-caption"><div><span>Natural Gel</span><strong>Blush Blossom</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="art" data-title="Shimmer Heart Square" data-label="Soft Art" data-desc="Sparkling sheer nude square nails finished with hand-painted crimson mini hearts.">
+            <img src="/images/nail-salon-odessa-tx-6.jpg" alt="Shimmer sheer square nails with hand-painted red hearts" width="1200" height="1500" loading="lazy">
+            <div class="gallery-caption"><div><span>Shimmer Gel</span><strong>Crimson Heart Square</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="art" data-title="Berry Velvet Cat-Eye Coffin" data-label="Cat-Eye &amp; Custom Art" data-desc="Luminous berry-plum magnetic cat-eye coffin set with silver chrome line art.">
+            <img src="/images/nail-salon-odessa-tx-7.jpg" alt="Berry plum cat-eye coffin nails with metallic heart art" width="1440" height="1440" loading="lazy">
+            <div class="gallery-caption"><div><span>Cat-Eye Coffin</span><strong>Berry Velvet Shine</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="french floral" data-title="Lavender Sparkle French" data-label="French &amp; Classic" data-desc="Long almond set blending lilac shimmer, crisp white French tips, and tiny white blossoms.">
+            <img src="/images/nail-salon-odessa-tx-11.jpg" alt="Lavender shimmer and floral white French almond nails" width="1440" height="1440" loading="lazy">
+            <div class="gallery-caption"><div><span>French &amp; Floral</span><strong>Lavender French</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="floral" data-title="Sage Matte &amp; Botanical" data-label="Floral &amp; Soft" data-desc="Velvety olive-sage matte nails paired with soft pink and botanical floral nail art.">
+            <img src="/images/nail-salon-odessa-tx-13.jpg" alt="Matte sage green and pink floral almond manicure" width="1440" height="1440" loading="lazy">
+            <div class="gallery-caption"><div><span>Matte &amp; Floral</span><strong>Sage Botanical</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="art" data-title="Magenta Swirl Almond" data-label="Bold Art" data-desc="Vibrant magenta almond set accented with fluid abstract pink ribbon swirls.">
+            <img src="/images/nail-salon-odessa-tx-10.jpg" alt="Hot pink almond manicure with abstract swirl nail art" width="1440" height="1440" loading="lazy">
+            <div class="gallery-caption"><div><span>Bold Color</span><strong>Magenta Swirl</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="art french" data-title="Burgundy &amp; Zebra Accent" data-label="Custom Art" data-desc="Editorial mixed-pattern almond set with berry aura dots, crisp zebra French, and glossy black stars.">
+            <img src="/images/nail-salon-odessa-tx-8.jpg" alt="Burgundy dot, zebra French, and black star almond nails" width="1500" height="1500" loading="lazy">
+            <div class="gallery-caption"><div><span>Editorial Art</span><strong>Berry &amp; Zebra</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="floral" data-title="Mint Garden Coffin" data-label="Floral &amp; Soft" data-desc="Fresh mint-green coffin nails paired with sheer hand-painted wildflower accents.">
+            <img src="/images/nail-salon-odessa-tx-14.jpg" alt="Mint green coffin nails with sheer floral garden nail art" width="1440" height="1440" loading="lazy">
+            <div class="gallery-caption"><div><span>Seasonal Fresh</span><strong>Mint Garden Coffin</strong></div></div>
+          </button>
+
+          <button class="gallery-item" type="button" data-category="floral" data-title="Lilac Daisy Square" data-label="Floral &amp; Soft" data-desc="Playful pastel lilac square set decorated with crisp white hand-painted daisies.">
+            <img src="/images/nail-salon-odessa-tx-15.jpg" alt="Pastel lilac square acrylic nails with white daisy flowers" width="1500" height="1500" loading="lazy">
+            <div class="gallery-caption"><div><span>Floral Square</span><strong>Lilac Daisy</strong></div></div>
+          </button>
+        </div>
+
+        <!-- Refined Social Follow Strip -->
+        <div class="surface-panel" style="margin-top:44px">
+          <div class="section-head" style="margin-bottom:24px">
+            <div>
+              <span class="eyebrow">Follow Our Latest Sets</span>
+              <h2>Fresh looks posted every week</h2>
+            </div>
+            <p>Want to see our newest seasonal collections and behind-the-scenes nail art? Follow Annie’s Nails &amp; Spa on Instagram and Facebook.</p>
+          </div>
+          <div class="grid-2">
+            <a class="lux-card platform-card" href="https://www.instagram.com/anniesnailsodessa" target="_blank" rel="noopener noreferrer">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              </div>
+              <div>
+                <h3>Instagram Gallery</h3>
+                <p>Browse our latest nail shapes, chrome finishes, and seasonal designs @anniesnailsodessa.</p>
+              </div>
+              <span class="text-link">Follow on Instagram →</span>
+            </a>
+
+            <a class="lux-card platform-card" href="https://www.facebook.com/nailodessa/photos" target="_blank" rel="noopener noreferrer">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </div>
+              <div>
+                <h3>Facebook Photos</h3>
+                <p>Explore salon photo albums, community updates, and client favorites on Facebook.</p>
+              </div>
+              <span class="text-link">View Facebook Photos →</span>
+            </a>
           </div>
         </div>
-
-        <a class="top-book"
-          href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ="
-          target="_blank" rel="noopener noreferrer">
-          Book Appointment
-        </a>
       </div>
+    </section>
+  </main>
 
-      <div class="subtitle">
-        2613 N Grandview Ave<br>
-        Odessa, TX 79761
+  <!-- Accessible Lightbox Modal -->
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Nail photo preview">
+    <div class="lightbox-dialog">
+      <div class="lightbox-media">
+        <img id="lb-img" src="" alt="">
       </div>
-
-      <div class="hero-panel">
-        <strong>Explore our latest salon photos.</strong>
-        <p>
-          Browse our nail designs, salon updates, and recent beauty work on our official pages.
-        </p>
-
-        <div class="preview-grid">
-          <div class="preview one">
-            <div class="preview-label">Fresh Sets</div>
+      <div class="lightbox-info">
+        <div>
+          <span class="badge-tag" id="lb-tag"></span>
+          <h3 id="lb-title"></h3>
+          <p id="lb-desc"></p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <a class="btn" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book This Look</a>
+          <div class="lightbox-controls">
+            <div style="display:flex;gap:8px">
+              <button class="icon-btn" id="lb-prev" type="button" aria-label="Previous photo">←</button>
+              <button class="icon-btn" id="lb-next" type="button" aria-label="Next photo">→</button>
+            </div>
+            <button class="icon-btn" id="lb-close" type="button" aria-label="Close preview">✕</button>
           </div>
-          <div class="preview two">
-            <div class="preview-label">Nail Art</div>
-          </div>
         </div>
       </div>
-    </div>
-
-    <div class="card">
-      <h2 class="section-title">Browse Our Photo Pages</h2>
-      <p class="section-note">Tap below to view our latest salon photos, nail designs, and updates.</p>
-
-      <div class="photo-grid">
-        <a class="photo-btn facebook" href="https://www.facebook.com/nailodessa/photos" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-facebook-f"></i>
-          <strong>Facebook Photos</strong>
-          <span>See more salon moments and nail posts on Facebook</span>
-        </a>
-
-        <a class="photo-btn instagram" href="https://www.instagram.com/anniesnailsodessa" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-instagram"></i>
-          <strong>Instagram Gallery</strong>
-          <span>Browse fresh nail looks and recent beauty content</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="section-title">What You'll Find</h2>
-      <p class="section-note">Our photo pages help you explore styles, inspiration, and the salon atmosphere before your visit.</p>
-
-      <div class="tip-grid">
-        <div class="tip-card">
-          <i class="fa-solid fa-gem"></i>
-          <strong>Fresh Nail Sets</strong>
-          <span>Browse recent colors, shapes, and polished finished looks.</span>
-        </div>
-
-        <div class="tip-card">
-          <i class="fa-solid fa-palette"></i>
-          <strong>Nail Art Ideas</strong>
-          <span>Find design inspiration for your next appointment.</span>
-        </div>
-
-        <div class="tip-card">
-          <i class="fa-solid fa-spa"></i>
-          <strong>Salon Experience</strong>
-          <span>See the style, beauty, and atmosphere of Annie's Nails &amp; Spa.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="section-title">Explore More</h2>
-      <p class="section-note">Keep browsing the salon website.</p>
-
-      <div class="small-links">
-        <a class="small-link" href="index.html">Back Home</a>
-        <a class="small-link" href="menu.html">Price Menu</a>
-        <a class="small-link" href="review.html">Reviews</a>
-      </div>
-    </div>
-
-    <div class="footer">
-      Annie's Nails &amp; Spa • Odessa, Texas<br>
-      Beautiful nails. Friendly service.
     </div>
   </div>
 
-  <div class="sticky-book">
-    <a href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ="
-       target="_blank" rel="noopener noreferrer">
-      Book Now
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand-lockup" href="/" aria-label="Annie's Nails &amp; Spa Home"><picture><source srcset="/images/logos/annies-logo-luxury.webp" type="image/webp"><img class="brand-logo-img" src="/images/logos/annies-logo-luxury.png" alt="Annie's Nails &amp; Spa" width="756" height="238" decoding="async"></picture></a>
+          <p>2613 N Grandview Ave, Odessa, TX 79761.<br>Manicures, spa pedicures, dip powder, acrylic enhancements, and waxing.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <a href="/menu.html">Price Menu</a>
+            <a href="/photo.html">Photo Gallery</a>
+            <a href="/review.html">Client Reviews</a>
+            <a href="/blog.html">Nail Care Guides</a>
+            <a href="/text-offers.html">VIP Text Offers</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Salon Hours</h3>
+          <div class="footer-links" style="color:var(--muted);font-size:13.5px">
+            <span>Tue – Sat: 9:00 AM – 7:00 PM</span>
+            <span>Sunday: 11:00 AM – 5:00 PM</span>
+            <span>Monday: Closed</span>
+            <a href="tel:+14322999999" style="color:var(--gold-champagne);margin-top:4px">(432) 299-9999</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <div class="footer-links">
+            <a href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">Book Online</a>
+            <a href="https://www.facebook.com/nailodessa" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/anniesnailsodessa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@anniesnailsodessa" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.yelp.com/biz/annies-nails-and-spa-odessa" target="_blank" rel="noopener noreferrer">Yelp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Annie's Nails &amp; Spa · Odessa, TX 79761</span>
+        <div class="footer-bottom-links">
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms &amp; Conditions</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Quick salon actions">
+    <a class="mobile-bar-icon" href="tel:+14322999999" aria-label="Call Annie's Nails &amp; Spa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Call</span>
+    </a>
+    <a class="mobile-bar-icon" href="https://www.google.com/maps/dir/?api=1&destination=2613+N+Grandview+Ave+Odessa+TX" target="_blank" rel="noopener noreferrer" aria-label="Get directions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Map</span>
+    </a>
+    <a class="mobile-bar-book" href="https://www.lldtek.org/salon/appt/NDc1NjJ8YW5uaWU5ODB8VFhfMDc5ODB8ZmFiOTdiNzJlZDQ4Y2YzZjY2NTZlZDQ2ZjM2ZGVjYTQ=" target="_blank" rel="noopener noreferrer">
+      Book Appointment
     </a>
   </div>
 
+  <script src="/assets/annie-site.js" defer></script>
 </body>
 </html>
